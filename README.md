@@ -2,7 +2,7 @@
 
 Ask questions about a PostgreSQL database in plain English. The application uses a locally running Ollama model to translate a question into SQL, validates the generated SQL, executes approved queries against PostgreSQL, and displays the results in a Streamlit web interface.
 
-> **Project status:** Learning / portfolio project. Review the security notes below before connecting it to any database containing important or sensitive data.
+
 
 ## Features
 
