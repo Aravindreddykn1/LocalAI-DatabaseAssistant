@@ -1,0 +1,11 @@
+# Local AI Database Assistant dependencies
+# Install with: python -m pip install -r requirements.txt
+
+ollama
+python-dotenv
+SQLAlchemy
+psycopg2-binary
+sqlglot
+streamlit
+pandas
+tabulate
