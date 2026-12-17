@@ -249,14 +249,6 @@ This is a local learning project, not a production-ready database agent.
 - Do not connect this project to production or sensitive data without a security review.
 - Do not expose the local Streamlit application or Ollama service publicly without appropriate authentication and network controls.
 
-## Troubleshooting
-
-### `ImportError: cannot import name 'get_connection'`
-
-This project uses the SQLAlchemy `engine` defined in `database.py`. `query_engine.py` should import that engine rather than a `get_connection()` function.
-
-### `Session state does not function when running a script without streamlit run`
-
 Start the app with:
 
 ```bash
@@ -265,18 +257,6 @@ python -m streamlit run app.py
 
 Do not start it with `python app.py`.
 
-### SQL validation fails on Markdown code fences
-
-The model may return SQL wrapped in Markdown such as ```` ```sql ````. `ai_engine.py` should strip code fences before sending SQL to the validator. The validator should still reject anything that is not a valid, permitted SQL statement.
-
-### `AmbiguousColumn` from PostgreSQL
-
-When two joined tables contain the same column name, qualify it with the table name or alias. For example, use `sales.customer_id` rather than an unqualified `customer_id`.
-
-### Database connection failed
-
-Check that PostgreSQL is running, `.env` exists in the project root, the credentials are correct, the port is correct, and the database exists.
-
 ### Ollama connection or model error
 
 Make sure Ollama is running and the model is downloaded:
@@ -284,34 +264,6 @@ Make sure Ollama is running and the model is downloaded:
 ```bash
 ollama pull qwen2.5:3b
 ollama list
-```
-
-## GitHub publishing
-
-Before pushing:
-
-1. Confirm `.env` is not tracked by Git.
-2. Do not include passwords, API keys, private datasets, database dumps, or personal information.
-3. Include a small, synthetic sample dataset or schema setup script only if you want others to reproduce the project.
-4. Test the documented setup steps from a clean environment.
-
-Example commands:
-
-```bash
-git init
-git add .
-git status
-```
-
-Check the output of `git status` carefully. Make sure `.env` is not listed.
-
-Then commit and push:
-
-```bash
-git commit -m "Initial commit: Local AI Database Assistant"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/LocalAI-DatabaseAssistant.git
-git push -u origin main
 ```
 
 If the repository already has a Git remote or commits, do not repeat `git init` or `git remote add`; use the existing repository setup.
@@ -326,6 +278,4 @@ If the repository already has a Git remote or commits, do not repeat `git init` 
 - Add tests for the validator and query engine.
 - Add Docker support and deployment documentation.
 
-## License
 
-Choose a license before inviting others to reuse or distribute the project. For example, add an MIT `LICENSE` file if you want to release it under the MIT License.
